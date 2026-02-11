@@ -14,34 +14,46 @@ const firebaseConfig = {
   measurementId: import.meta.env.VITE_FIREBASE_MEASUREMENT_ID || ''
 }
 
-const app = initializeApp(firebaseConfig)
-const db = getFirestore(app)
-const auth = getAuth(app)
-const storage = getStorage(app)
+// Check if Firebase is configured
+const isFirebaseConfigured = firebaseConfig.apiKey && firebaseConfig.projectId;
+
+const app = isFirebaseConfigured ? initializeApp(firebaseConfig) : null;
+const db = isFirebaseConfigured ? getFirestore(app) : null;
+const auth = isFirebaseConfigured ? getAuth(app) : null;
+const storage = isFirebaseConfigured ? getStorage(app) : null;
 
 // Sign in anonymously on module load so Firestore writes can be allowed by rules
 let anonSignedIn = false
 let anonSignError = null
-signInAnonymously(auth)
-  .then(() => {
-    anonSignedIn = true
-    console.log('Firebase: signed in anonymously')
-  })
-  .catch((err) => {
-    anonSignError = err?.message || String(err)
-    console.warn('Firebase anonymous sign-in failed:', anonSignError)
-  })
 
+if (isFirebaseConfigured) {
+  signInAnonymously(auth)
+    .then(() => {
+      anonSignedIn = true
+      console.log('Firebase: signed in anonymously')
+    })
+    .catch((err) => {
+      anonSignError = err?.message || String(err)
+      console.warn('Firebase anonymous sign-in failed:', anonSignError)
+    })
 
-onAuthStateChanged(auth, (user) => {
-  if (user) {
-    console.log('Firebase auth state: signed in (uid=', user.uid, ')')
-  } else {
-    console.log('Firebase auth state: signed out')
-  }
-})
+  onAuthStateChanged(auth, (user) => {
+    if (user) {
+      console.log('Firebase auth state: signed in (uid=', user.uid, ')')
+    } else {
+      console.log('Firebase auth state: signed out')
+    }
+  })
+} else {
+  console.log('Firebase: Not configured - running in demo mode')
+}
 
 export async function saveResult(result) {
+  if (!isFirebaseConfigured) {
+    console.log('Firebase not configured - skipping save');
+    return { id: 'demo-mode' };
+  }
+  
   try {
     const col = collection(db, 'analysis_results')
     const doc = await addDoc(col, { ...result, createdAt: new Date().toISOString() })
@@ -55,6 +67,11 @@ export async function saveResult(result) {
 
 
 export async function saveFaceImage(imageDataUrl, emotionData) {
+  if (!isFirebaseConfigured) {
+    console.log('Firebase not configured - skipping image save');
+    return { success: true, id: 'demo-mode', imageUrl: imageDataUrl };
+  }
+  
   try {
     console.log('🔄 Firebase Auth Status:', { signedIn: anonSignedIn, error: anonSignError });
     
@@ -137,6 +154,11 @@ export async function saveFaceImage(imageDataUrl, emotionData) {
 
 
 export async function saveEmotionDataOnly(emotionData) {
+  if (!isFirebaseConfigured) {
+    console.log('Firebase not configured - skipping emotion save');
+    return { success: true, id: 'demo-mode' };
+  }
+  
   try {
     if (!anonSignedIn) {
       throw new Error('Firebase authentication required');

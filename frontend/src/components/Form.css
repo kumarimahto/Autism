@@ -3,25 +3,12 @@
 .form-container {
   max-width: 650px;
   margin: 0 auto;
-  padding: 30px;
+  padding: 32px;
   background: #ffffff;
-  border-radius: 15px;
-  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
-  border: 1px solid rgba(74, 144, 226, 0.1);
-  animation: slideInUp 0.8s ease-out;
-  position: relative;
-  overflow: hidden;
-}
-
-.form-container::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: -100%;
-  width: 100%;
-  height: 2px;
-  background: linear-gradient(90deg, transparent, #4a90e2, transparent);
-  animation: shimmer 2s infinite;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  border: 1px solid #e2e8f0;
+  animation: slideInUp 0.6s ease-out;
 }
 
 /* Responsive Design for Form */
@@ -89,20 +76,11 @@
 @keyframes slideInUp {
   from {
     opacity: 0;
-    transform: translateY(30px);
+    transform: translateY(20px);
   }
   to {
     opacity: 1;
     transform: translateY(0);
-  }
-}
-
-@keyframes shimmer {
-  0% {
-    left: -100%;
-  }
-  100% {
-    left: 100%;
   }
 }
 
@@ -113,11 +91,11 @@
 
 .form-header h1 {
   font-size: 28px;
-  color: #4a90e2;
-  font-weight: bold;
-  border-bottom: 2px solid #4a90e2;
+  color: #2d3748;
+  font-weight: 700;
+  margin-bottom: 8px;
   padding-bottom: 12px;
-  margin-bottom: 15px;
+  border-bottom: 3px solid #4299e1;
 }
 
 .form-header p {
@@ -138,74 +116,56 @@
 
 .form-label {
   font-size: 15px;
-  color: #333;
+  color: #2d3748;
   margin-bottom: 8px;
   display: flex;
   align-items: center;
-  gap: 8px;
-  font-weight: bold;
+  gap: 6px;
+  font-weight: 600;
   font-family: 'Segoe UI', 'Roboto', 'Arial', sans-serif;
-  animation: fadeInLeft 0.6s ease-out;
-}
-
-@keyframes fadeInLeft {
-  from {
-    opacity: 0;
-    transform: translateX(-20px);
-  }
-  to {
-    opacity: 1;
-    transform: translateX(0);
-  }
 }
 
 .form-icon {
-  font-size: 20px;
-  color: #4a90e2;
+  font-size: 18px;
+  color: #e53e3e;
 }
 
 .form-input,
 .form-select {
-  padding: 12px 15px;
-  border: 2px solid #ddd;
-  border-radius: 10px;
+  padding: 12px 16px;
+  border: 2px solid #e2e8f0;
+  border-radius: 8px;
   font-size: 15px;
-  color: #333;
+  color: #2d3748;
   width: 100%;
   box-sizing: border-box;
-  transition: all 0.3s ease;
-  background: #fafafa;
+  transition: all 0.2s ease;
+  background: #ffffff;
   font-family: 'Segoe UI', 'Roboto', 'Arial', sans-serif;
   font-weight: 400;
 }
 
 .form-input:focus,
 .form-select:focus {
-  border-color: #4a90e2;
+  border-color: #4299e1;
   outline: none;
-  background: #ffffff;
-  box-shadow: 0 0 10px rgba(74, 144, 226, 0.2);
-  transform: translateY(-1px);
+  box-shadow: 0 0 0 3px rgba(66, 153, 225, 0.1);
 }
 
 .form-select {
   cursor: pointer;
   appearance: none;
-  background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234a90e2' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6,9 12,15 18,9'%3e%3c/polyline%3e%3c/svg%3e");
+  background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234299e1' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6,9 12,15 18,9'%3e%3c/polyline%3e%3c/svg%3e");
   background-repeat: no-repeat;
   background-position: right 12px center;
-  background-size: 20px;
-  padding-right: 45px;
+  background-size: 18px;
+  padding-right: 40px;
   font-family: 'Segoe UI', 'Roboto', 'Arial', sans-serif;
   font-weight: 500;
-  position: relative;
 }
 
 .form-select:hover {
-  border-color: #4a90e2;
-  background: #ffffff;
-  transform: translateY(-1px);
-  box-shadow: 0 4px 12px rgba(74, 144, 226, 0.15);
+  border-color: #4299e1;
 }
 
 .form-select option {
@@ -214,104 +174,45 @@
   font-size: 14px;
   padding: 12px 16px;
   background: #ffffff;
-  color: #333;
-  border: none;
-  transition: all 0.2s ease;
-}
-
-.form-select option:hover {
-  background: linear-gradient(135deg, #4a90e2, #9013fe);
-  color: #ffffff;
-  cursor: pointer;
-}
-
-.form-select option:checked {
-  background: linear-gradient(135deg, #4a90e2, #9013fe);
-  color: #ffffff;
-  font-weight: 600;
+  color: #2d3748;
 }
 
 .form-select option:first-child {
-  color: #999;
+  color: #a0aec0;
   font-style: italic;
 }
 
-/* Custom dropdown animation */
-.form-select:focus {
-  animation: selectFocus 0.3s ease;
-}
-
-@keyframes selectFocus {
-  0% {
-    transform: scale(1);
-  }
-  50% {
-    transform: scale(1.02);
-  }
-  100% {
-    transform: scale(1);
-  }
-}
-
 .form-input::placeholder {
-  color: #999;
+  color: #a0aec0;
   font-style: italic;
 }
 
 .form-input:hover {
-  border-color: #4a90e2;
-  background: #ffffff;
+  border-color: #cbd5e0;
 }
 
 .form-button {
-  padding: 15px 20px;
-  background: linear-gradient(135deg, #4a90e2, #9013fe);
+  padding: 14px 24px;
+  background: #4299e1;
   color: #fff;
   border: none;
-  border-radius: 10px;
+  border-radius: 8px;
   font-size: 16px;
   font-weight: 600;
   cursor: pointer;
-  transition: all 0.3s ease;
+  transition: all 0.2s ease;
   font-family: 'Segoe UI', 'Roboto', 'Arial', sans-serif;
-  position: relative;
-  overflow: hidden;
-  box-shadow: 0 4px 15px rgba(74, 144, 226, 0.3);
-  animation: buttonGlow 2s ease-in-out infinite alternate;
-}
-
-.form-button::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: -100%;
-  width: 100%;
-  height: 100%;
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
-  transition: left 0.5s ease;
+  box-shadow: 0 2px 8px rgba(66, 153, 225, 0.3);
 }
 
 .form-button:hover {
-  background: linear-gradient(135deg, #9013fe, #4a90e2);
-  transform: translateY(-2px);
-  box-shadow: 0 8px 25px rgba(74, 144, 226, 0.4);
-}
-
-.form-button:hover::before {
-  left: 100%;
+  background: #3182ce;
+  box-shadow: 0 4px 12px rgba(66, 153, 225, 0.4);
+  transform: translateY(-1px);
 }
 
 .form-button:active {
   transform: translateY(0);
-}
-
-@keyframes buttonGlow {
-  from {
-    box-shadow: 0 4px 15px rgba(74, 144, 226, 0.3);
-  }
-  to {
-    box-shadow: 0 4px 20px rgba(144, 19, 254, 0.4);
-  }
 }
 
 .page-container {
@@ -411,38 +312,23 @@
 }
 
 .scan-face-button {
-  background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%);
+  background: #805ad5;
   color: white;
   border: none;
-  padding: 14px 20px;
-  border-radius: 10px;
+  padding: 14px 24px;
+  border-radius: 8px;
   font-size: 16px;
   font-weight: 600;
   cursor: pointer;
-  transition: all 0.3s ease;
-  position: relative;
-  overflow: hidden;
+  transition: all 0.2s ease;
   min-width: 140px;
-}
-
-.scan-face-button::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: -100%;
-  width: 100%;
-  height: 100%;
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
-  transition: left 0.5s;
-}
-
-.scan-face-button:hover::before {
-  left: 100%;
+  box-shadow: 0 2px 8px rgba(128, 90, 213, 0.3);
 }
 
 .scan-face-button:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 8px 25px rgba(139, 92, 246, 0.3);
+  background: #6b46c1;
+  box-shadow: 0 4px 12px rgba(128, 90, 213, 0.4);
+  transform: translateY(-1px);
 }
 
 .scan-face-button:active {
@@ -452,7 +338,7 @@
 @keyframes fadeInUp {
   from {
     opacity: 0;
-    transform: translateY(20px);
+    transform: translateY(15px);
   }
   to {
     opacity: 1;
