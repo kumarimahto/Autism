@@ -28,8 +28,8 @@ export default function App() {
   return (
     <div className="page-container">
       <div className="page-header">
-        <h1 className="main-title">AI-Assisted Autism Screening & Therapy Recommendation Tool</h1>
-        <p className="subtitle">Early Screening Support for Parents and Therapists</p>
+        <h1 className="main-title">🧠 Autism Screening & Therapy Tool</h1>
+        <p className="subtitle">Professional Early Screening Support for Parents and Therapists</p>
       </div>
       {analyzing && (
         <div className="overlay">

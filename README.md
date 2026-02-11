@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 # 🧠 AI-Assisted Autism Screening & Therapy Recommendation Tool (Secure Edition)
 
 An advanced web application that combines traditional autism screening questionnaires with cutting-edge **100% local emotion detection** technology. This tool provides comprehensive therapy recommendations based on both behavioral assessments and real-time emotion analysis - all while ensuring complete privacy and security.
@@ -247,13 +246,20 @@ For technical support or questions:
 
 **🔒 Privacy Guarantee**: Your images are processed locally in your browser and never transmitted to any server. We prioritize your privacy and security above all else.
 
-3. Install frontend deps and run:
-
 ```bash
 cd frontend
 npm install
 npm run dev
 ```
-=======
-# Autism
->>>>>>> 28ca1fa04b1dad7ace6abb183bdaa0bade023ade
+
+## 📞 Support
+
+For technical support or questions:
+- 💬 Issues: GitHub Issues tab
+- 📚 Documentation: See project files
+
+---
+
+**⚠️ Important Notice**: This tool is designed to assist in autism screening and therapy planning. It should not replace professional medical diagnosis or treatment. Always consult with qualified healthcare professionals for proper assessment and care.
+
+**🔒 Privacy Guarantee**: Your images are processed locally in your browser and never transmitted to any server. We prioritize your privacy and security above all else.
